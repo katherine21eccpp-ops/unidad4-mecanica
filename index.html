@@ -1,0 +1,778 @@
+<style>
+.u4-wrap{font-family:Arial,sans-serif;background:#F4F7FF;color:#0A0F1E;line-height:1.7;font-size:15px;max-width:980px;margin:0 auto;}
+.u4-hero{background:linear-gradient(135deg,#1A5C3A 0%,#0D3D28 60%,#061A10 100%);color:#fff;padding:40px 28px 32px;border-radius:12px;margin-bottom:8px;position:relative;}
+.u4-hero h1{font-size:26px;font-weight:900;margin:0 0 10px;color:#fff;}
+.u4-hero h1 span{color:#F5C400;}
+.u4-hero p{font-size:13px;color:rgba(255,255,255,.8);margin:0 0 18px;}
+.u4-badge{display:inline-block;background:rgba(245,196,0,.2);border:1px solid rgba(245,196,0,.4);color:#F5C400;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:30px;margin-bottom:14px;}
+.u4-meta{display:flex;flex-wrap:wrap;gap:16px;}
+.u4-meta span{font-size:12px;color:rgba(255,255,255,.8);}
+.u4-progress-wrap{background:#0D3D28;padding:8px 28px 16px;border-radius:0 0 8px 8px;margin-bottom:24px;}
+.u4-progress-label{font-size:10px;color:rgba(255,255,255,.6);font-weight:700;letter-spacing:.08em;margin-bottom:5px;}
+.u4-progress-bar{background:rgba(255,255,255,.2);border-radius:6px;height:7px;overflow:hidden;}
+.u4-progress-fill{height:100%;background:#F5C400;border-radius:6px;transition:width 1s ease;}
+.u4-tabs{display:flex;flex-wrap:wrap;gap:4px;background:#fff;border:1px solid #D9E2F3;border-radius:10px;padding:8px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.u4-tab{padding:9px 14px;font-size:12px;font-weight:700;color:#6B7A99;cursor:pointer;border-radius:7px;border:none;background:none;transition:all .2s;white-space:nowrap;}
+.u4-tab:hover{background:#EDFAF3;color:#1A5C3A;}
+.u4-tab.active{background:#1A5C3A;color:#fff;}
+.u4-section{display:none;}
+.u4-section.active{display:block;}
+.u4-sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;}
+.u4-sec-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.u4-sec-header h2{font-size:20px;font-weight:900;color:#1A5C3A;margin:0 0 4px;}
+.u4-sec-header p{font-size:12px;color:#6B7A99;margin:0;}
+.u4-card{background:#fff;border:1px solid #D9E2F3;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.07);}
+.u4-card-title{font-size:14px;font-weight:700;color:#1A5C3A;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.u4-card p,.u4-card ul{font-size:13.5px;color:#2A3A5C;line-height:1.75;margin:0;}
+.u4-card ul{padding-left:18px;}
+.u4-card li{margin-bottom:5px;}
+.u4-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.u4-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+.u4-alert{border-radius:10px;padding:16px 18px;margin-bottom:16px;display:flex;gap:12px;align-items:flex-start;font-size:13px;}
+.u4-alert-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.u4-alert.blue{background:#EBF2FF;border:1px solid #B8D0F7;color:#1A3A6C;}
+.u4-alert.red{background:#FFEBEB;border:1px solid #F7B8B8;color:#7A1A1A;}
+.u4-alert.yellow{background:#FFFBEB;border:1px solid #F7E6B8;color:#6C4A1A;}
+.u4-alert.green{background:#EDFAF3;border:1px solid #B8F0D3;color:#1A5C3A;}
+.u4-alert.orange{background:#FFF3E6;border:1px solid #FFD6A5;color:#7A3A00;}
+.u4-alert strong{font-weight:700;display:block;margin-bottom:3px;}
+.u4-highlight{background:linear-gradient(135deg,#1A5C3A,#0D3D28);color:#fff;border-radius:12px;padding:20px 24px;margin-bottom:20px;}
+.u4-highlight h3{font-size:15px;font-weight:700;color:#F5C400;margin:0 0 7px;}
+.u4-highlight p{font-size:13px;color:rgba(255,255,255,.85);margin:0;line-height:1.7;}
+.u4-table-wrap{overflow-x:auto;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.07);margin-bottom:20px;}
+.u4-table-wrap table{width:100%;border-collapse:collapse;background:#fff;}
+.u4-table-wrap thead tr{background:#1A5C3A;}
+.u4-table-wrap thead th{padding:11px 14px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;}
+.u4-table-wrap tbody tr{border-bottom:1px solid #D9E2F3;}
+.u4-table-wrap tbody tr:hover{background:#EDFAF3;}
+.u4-table-wrap tbody td{padding:11px 14px;font-size:13px;color:#2A3A5C;}
+.u4-pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+.u4-pill.red{background:#FFEBEB;color:#A00;}
+.u4-pill.orange{background:#FFF3E6;color:#944A00;}
+.u4-pill.yellow{background:#FFFBEB;color:#7A5A00;}
+.u4-pill.green{background:#EDFAF3;color:#1A5C3A;}
+.u4-pill.blue{background:#EBF2FF;color:#1A3A8C;}
+.u4-acc-item{background:#fff;border:1px solid #D9E2F3;border-radius:10px;margin-bottom:8px;overflow:hidden;}
+.u4-acc-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;font-size:13.5px;font-weight:700;color:#1A5C3A;user-select:none;}
+.u4-acc-header:hover{background:#F0FFF8;}
+.u4-acc-arrow{font-size:16px;transition:transform .25s;flex-shrink:0;}
+.u4-acc-body{display:none;padding:0 18px 16px;font-size:13px;color:#2A3A5C;line-height:1.75;}
+.u4-acc-body ul{padding-left:18px;}
+.u4-acc-body li{margin-bottom:5px;}
+.u4-acc-item.open .u4-acc-arrow{transform:rotate(180deg);}
+.u4-acc-item.open .u4-acc-body{display:block;}
+.u4-parts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px;}
+.u4-part-card{background:#fff;border:1px solid #D9E2F3;border-radius:10px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.u4-part-icon{font-size:32px;margin-bottom:8px;display:block;}
+.u4-part-card h4{font-size:12px;font-weight:700;color:#1A5C3A;margin:0 0 4px;}
+.u4-part-card p{font-size:11px;color:#6B7A99;margin:0;line-height:1.45;}
+.u4-mant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px;}
+.u4-mant-card{background:#fff;border-left:4px solid #1A5C3A;border-top:1px solid #D9E2F3;border-right:1px solid #D9E2F3;border-bottom:1px solid #D9E2F3;border-radius:0 10px 10px 0;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.u4-mant-card h4{font-size:13px;font-weight:700;color:#1A5C3A;margin:0 0 6px;}
+.u4-mant-card p{font-size:12px;color:#3A4A6B;margin:0;line-height:1.55;}
+.u4-km{display:inline-block;background:#EDFAF3;color:#1A5C3A;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:6px;}
+.u4-fluidos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px;}
+.u4-fluido-card{background:#fff;border:1px solid #D9E2F3;border-radius:10px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.u4-fluido-color{width:48px;height:48px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.u4-fluido-card h4{font-size:12px;font-weight:700;color:#1A5C3A;margin:0 0 4px;}
+.u4-fluido-card p{font-size:11px;color:#6B7A99;margin:0;line-height:1.45;}
+.u4-divider{height:1px;background:#D9E2F3;margin:22px 0;}
+.u4-h3{font-size:14px;font-weight:700;color:#1A5C3A;margin:20px 0 12px;}
+.u4-quiz-q{margin-bottom:24px;}
+.u4-quiz-q > p{font-size:14px;font-weight:700;color:#0A0F1E;margin-bottom:10px;}
+.u4-opt{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #D9E2F3;border-radius:9px;padding:11px 14px;margin-bottom:7px;cursor:pointer;font-size:13.5px;color:#2A3A5C;transition:border-color .2s,background .2s;}
+.u4-opt:hover{border-color:#1A5C3A;background:#EDFAF3;}
+.u4-opt.ok{border-color:#1A8C5B!important;background:#EDFAF3!important;color:#1A5C3A!important;pointer-events:none;}
+.u4-opt.no{border-color:#D40000!important;background:#FFEBEB!important;color:#7A1A1A!important;pointer-events:none;}
+.u4-opt-letter{width:26px;height:26px;border-radius:50%;flex-shrink:0;background:#D9E2F3;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#6B7A99;}
+.u4-opt.ok .u4-opt-letter{background:#1A8C5B;color:#fff;}
+.u4-opt.no .u4-opt-letter{background:#D40000;color:#fff;}
+.u4-fb{margin-top:5px;font-size:12px;font-weight:700;display:none;}
+.u4-fb.show{display:block;}
+.u4-quiz-btn{background:#1A5C3A;color:#fff;border:none;border-radius:9px;padding:12px 26px;font-size:13.5px;font-weight:700;cursor:pointer;margin-top:6px;}
+.u4-quiz-btn:hover{background:#0D3D28;}
+.u4-score{background:linear-gradient(135deg,#1A5C3A,#0D3D28);color:#fff;border-radius:12px;padding:24px;text-align:center;display:none;margin-top:18px;}
+.u4-score-num{font-size:52px;font-weight:900;color:#F5C400;line-height:1;}
+.u4-score p{font-size:13px;color:rgba(255,255,255,.85);margin:8px 0 0;}
+.u4-footer-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid #D9E2F3;}
+.u4-btn-nav{display:flex;align-items:center;gap:7px;background:#fff;border:2px solid #D9E2F3;border-radius:9px;padding:10px 18px;font-size:13px;font-weight:700;color:#1A5C3A;cursor:pointer;}
+.u4-btn-nav:hover{background:#1A5C3A;color:#fff;border-color:#1A5C3A;}
+.u4-btn-nav.pri{background:#1A5C3A;color:#fff;border-color:#1A5C3A;}
+.u4-btn-nav.pri:hover{background:#0D3D28;border-color:#0D3D28;}
+</style>
+
+<div class="u4-wrap">
+
+<!-- HERO -->
+<div class="u4-hero">
+  <div class="u4-badge">🇪🇨 Curso de Instructores · Ecuador</div>
+  <h1>Unidad 4: <span>Mecánica Básica</span></h1>
+  <p>Conocimientos esenciales del vehículo para instructores de conducción. Mantenimiento preventivo, sistemas críticos y diagnóstico de fallas comunes.</p>
+  <div class="u4-meta">
+    <span>🎯 Nivel Avanzado</span>
+    <span>🔧 7 Temas</span>
+    <span>⏱️ ~90 minutos</span>
+    <span>✅ Evaluación incluida</span>
+  </div>
+</div>
+<div class="u4-progress-wrap">
+  <div class="u4-progress-label">PROGRESO DE LA UNIDAD</div>
+  <div class="u4-progress-bar"><div class="u4-progress-fill" id="u4pf" style="width:12%"></div></div>
+</div>
+
+<!-- TABS -->
+<div class="u4-tabs">
+  <button class="u4-tab active" onclick="u4show(0)">🔩 1. Motor</button>
+  <button class="u4-tab" onclick="u4show(1)">🛑 2. Frenos</button>
+  <button class="u4-tab" onclick="u4show(2)">⚡ 3. Eléctrico</button>
+  <button class="u4-tab" onclick="u4show(3)">🔘 4. Neumáticos</button>
+  <button class="u4-tab" onclick="u4show(4)">🛢️ 5. Fluidos</button>
+  <button class="u4-tab" onclick="u4show(5)">🔧 6. Mantenimiento</button>
+  <button class="u4-tab" onclick="u4show(6)">⚠️ 7. Fallas</button>
+  <button class="u4-tab" onclick="u4show(7)">📝 Evaluación</button>
+</div>
+
+<!-- ══════════ S1: MOTOR ══════════ -->
+<div class="u4-section active" id="u4s0">
+  <div class="u4-sec-header">
+    <div class="u4-sec-icon" style="background:#EDFAF3;">🔩</div>
+    <div><h2>Motor y Sistema de Encendido</h2><p>Corazón del vehículo — principios de funcionamiento esenciales para el instructor</p></div>
+  </div>
+
+  <div class="u4-highlight">
+    <h3>💡 ¿Por qué debe saberlo el instructor?</h3>
+    <p>El instructor debe conocer el funcionamiento básico del motor para detectar anomalías durante la práctica, explicar al alumno qué hace el vehículo en cada momento y actuar correctamente ante cualquier falla en ruta. El examen teórico ANT incluye preguntas de mecánica básica.</p>
+  </div>
+
+  <p class="u4-h3">🔩 Partes Principales del Motor</p>
+  <div class="u4-parts-grid">
+    <div class="u4-part-card"><span class="u4-part-icon">🏗️</span><h4>Bloque del Motor</h4><p>Estructura principal que aloja los cilindros, pistones y cigüeñal.</p></div>
+    <div class="u4-part-card"><span class="u4-part-icon">🔄</span><h4>Pistones</h4><p>Se mueven dentro de los cilindros comprimiendo la mezcla aire-combustible.</p></div>
+    <div class="u4-part-card"><span class="u4-part-icon">⚙️</span><h4>Cigüeñal</h4><p>Convierte el movimiento lineal de los pistones en movimiento rotativo.</p></div>
+    <div class="u4-part-card"><span class="u4-part-icon">🌀</span><h4>Árbol de Levas</h4><p>Controla la apertura y cierre de las válvulas de admisión y escape.</p></div>
+    <div class="u4-part-card"><span class="u4-part-icon">💥</span><h4>Bujías</h4><p>Generan la chispa que enciende la mezcla aire-combustible en cada cilindro.</p></div>
+    <div class="u4-part-card"><span class="u4-part-icon">🌊</span><h4>Bomba de Agua</h4><p>Hace circular el refrigerante para mantener la temperatura del motor.</p></div>
+    <div class="u4-part-card"><span class="u4-part-icon">🛢️</span><h4>Bomba de Aceite</h4><p>Lubrica todas las piezas móviles reduciendo la fricción y el desgaste.</p></div>
+    <div class="u4-part-card"><span class="u4-part-icon">🔌</span><h4>Alternador</h4><p>Genera electricidad mientras el motor funciona y carga la batería.</p></div>
+  </div>
+
+  <p class="u4-h3">🔄 Las 4 Fases del Motor de Combustión Interna</p>
+  <div class="u4-grid2">
+    <div class="u4-card" style="border-top:4px solid #1A5C3A;">
+      <div class="u4-card-title">1️⃣ Admisión</div>
+      <p>El pistón baja y la válvula de admisión se abre, permitiendo la entrada de la mezcla de aire y combustible al cilindro.</p>
+    </div>
+    <div class="u4-card" style="border-top:4px solid #F5C400;">
+      <div class="u4-card-title">2️⃣ Compresión</div>
+      <p>Las válvulas se cierran y el pistón sube, comprimiendo la mezcla. La compresión aumenta la potencia del encendido.</p>
+    </div>
+    <div class="u4-card" style="border-top:4px solid #D40000;">
+      <div class="u4-card-title">3️⃣ Explosión (Potencia)</div>
+      <p>La bujía genera la chispa, la mezcla explota y empuja el pistón hacia abajo con fuerza, generando el movimiento.</p>
+    </div>
+    <div class="u4-card" style="border-top:4px solid #6B7A99;">
+      <div class="u4-card-title">4️⃣ Escape</div>
+      <p>El pistón sube nuevamente y la válvula de escape se abre, expulsando los gases quemados hacia el tubo de escape.</p>
+    </div>
+  </div>
+
+  <div class="u4-acc-item">
+    <div class="u4-acc-header" onclick="u4acc(this)"><span>⛽ Sistema de Combustible</span><span class="u4-acc-arrow">▼</span></div>
+    <div class="u4-acc-body"><ul>
+      <li><strong>Tanque de combustible:</strong> Almacena la gasolina o diésel. Debe revisarse antes de cada salida.</li>
+      <li><strong>Bomba de combustible:</strong> Lleva el combustible desde el tanque hasta el motor. Falla común: vehículo no arranca o se apaga en marcha.</li>
+      <li><strong>Inyectores:</strong> En motores modernos reemplazan al carburador. Dosifican el combustible con precisión electrónica.</li>
+      <li><strong>Filtro de combustible:</strong> Retiene impurezas. Debe cambiarse cada 30.000–40.000 km según fabricante.</li>
+      <li><strong>Señal de alerta:</strong> Testigo de combustible bajo — nunca conducir con el indicador en reserva durante la práctica.</li>
+    </ul></div>
+  </div>
+
+  <div class="u4-acc-item">
+    <div class="u4-acc-header" onclick="u4acc(this)"><span>🌡️ Sistema de Refrigeración</span><span class="u4-acc-arrow">▼</span></div>
+    <div class="u4-acc-body"><ul>
+      <li><strong>Radiador:</strong> Disipa el calor del refrigerante. Revisar nivel de agua/refrigerante con motor frío.</li>
+      <li><strong>Termostato:</strong> Regula la temperatura del motor. Si falla, el motor se recalienta o no llega a temperatura de operación.</li>
+      <li><strong>Ventilador:</strong> Fuerza el flujo de aire por el radiador, especialmente en ciudad a bajas velocidades.</li>
+      <li><strong>Temperatura normal de operación:</strong> Entre 80°C y 100°C. Si el indicador sube a la zona roja, detenerse de inmediato.</li>
+      <li><strong>Acción ante sobrecalentamiento:</strong> Detener el vehículo, apagar el motor y esperar que enfríe antes de abrir el radiador.</li>
+    </ul></div>
+  </div>
+
+  <div class="u4-alert red">
+    <span class="u4-alert-icon">🚨</span>
+    <div><strong>Señales de Alarma del Motor que el Instructor debe Reconocer</strong>
+    Humo negro (combustión incompleta), humo blanco (refrigerante quemado), humo azul (aceite quemado), ruidos metálicos (golpeteo), luz de aceite encendida, temperatura en zona roja. Ante cualquiera de estas señales: detenerse de forma segura.</div>
+  </div>
+
+  <div class="u4-footer-nav"><span></span><button class="u4-btn-nav pri" onclick="u4show(1)">Siguiente: Sistema de Frenos →</button></div>
+</div>
+
+<!-- ══════════ S2: FRENOS ══════════ -->
+<div class="u4-section" id="u4s1">
+  <div class="u4-sec-header">
+    <div class="u4-sec-icon" style="background:#FFEBEB;">🛑</div>
+    <div><h2>Sistema de Frenos</h2><p>El sistema de seguridad más crítico del vehículo</p></div>
+  </div>
+
+  <div class="u4-alert red">
+    <span class="u4-alert-icon">🚨</span>
+    <div><strong>Prioridad Absoluta de Seguridad</strong>
+    El sistema de frenos es el elemento de seguridad activa más importante. Un instructor debe verificar su correcto funcionamiento antes de cada sesión de práctica. Circular con frenos en mal estado es una infracción grave tipificada en el COIP.</div>
+  </div>
+
+  <p class="u4-h3">🔧 Tipos de Frenos</p>
+  <div class="u4-grid2">
+    <div class="u4-card">
+      <div class="u4-card-title">🔵 Frenos de Disco</div>
+      <p>Utilizan una pinza que aprieta un disco metálico unido a la rueda. Son más eficientes, disipan mejor el calor y se usan en las ruedas delanteras de casi todos los vehículos modernos y en las 4 ruedas en vehículos de mayor gama.</p>
+    </div>
+    <div class="u4-card">
+      <div class="u4-card-title">🔴 Frenos de Tambor</div>
+      <p>Utilizan zapatas que se expanden contra un tambor. Comunes en las ruedas traseras de vehículos económicos. Son más económicos pero menos eficientes a altas temperaturas. Requieren ajuste periódico.</p>
+    </div>
+    <div class="u4-card">
+      <div class="u4-card-title">🅿️ Freno de Mano (Estacionamiento)</div>
+      <p>Opera mecánicamente sobre las ruedas traseras. Debe usarse siempre al estacionar, especialmente en pendientes. En vehículos modernos puede ser eléctrico (botón). El instructor debe enseñar su uso correcto.</p>
+    </div>
+    <div class="u4-card">
+      <div class="u4-card-title">🔧 Sistema ABS</div>
+      <p><strong>Anti-lock Braking System:</strong> Evita que las ruedas se bloqueen en frenadas de emergencia, permitiendo mantener el control de dirección. El pedal vibra al activarse — esto es normal. Obligatorio en vehículos nuevos en Ecuador.</p>
+    </div>
+  </div>
+
+  <p class="u4-h3">🔍 Verificación del Sistema de Frenos — Checklist del Instructor</p>
+  <div class="u4-table-wrap"><table>
+    <thead><tr><th>Elemento</th><th>Qué Verificar</th><th>Señal de Problema</th></tr></thead>
+    <tbody>
+      <tr><td>Pedal de freno</td><td>Firmeza y altura al pisarlo</td><td>Pedal esponjoso o que llega al piso</td></tr>
+      <tr><td>Líquido de frenos</td><td>Nivel en el depósito (MIN/MAX)</td><td>Nivel bajo = posible fuga o pastillas gastadas</td></tr>
+      <tr><td>Pastillas de freno</td><td>Grosor mínimo 3 mm</td><td>Chirrido metálico al frenar</td></tr>
+      <tr><td>Discos de freno</td><td>Sin ranuras profundas ni deformaciones</td><td>Vibración en el volante al frenar</td></tr>
+      <tr><td>Freno de mano</td><td>Tensión del cable, mantiene el vehículo detenido</td><td>Vehículo se mueve con el freno puesto</td></tr>
+      <tr><td>Testigo del tablero</td><td>No debe encenderse en marcha normal</td><td>Luz roja de frenos encendida = revisar urgente</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="u4-acc-item">
+    <div class="u4-acc-header" onclick="u4acc(this)"><span>💧 Líquido de Frenos — Todo lo que debe saber</span><span class="u4-acc-arrow">▼</span></div>
+    <div class="u4-acc-body"><ul>
+      <li><strong>Tipos:</strong> DOT 3, DOT 4 (más común en Ecuador), DOT 5. Nunca mezclar diferentes tipos.</li>
+      <li><strong>Cambio recomendado:</strong> Cada 2 años o 40.000 km, ya que absorbe humedad con el tiempo, bajando su punto de ebullición.</li>
+      <li><strong>Peligro:</strong> El líquido de frenos viejo puede vaporizarse en frenadas intensas (fading), causando pérdida total de frenos.</li>
+      <li><strong>Color normal:</strong> Amarillo claro. Si está oscuro o negro, debe cambiarse inmediatamente.</li>
+      <li><strong>Precaución:</strong> El líquido de frenos es corrosivo para la pintura del vehículo — manipular con cuidado.</li>
+    </ul></div>
+  </div>
+
+  <div class="u4-alert green">
+    <span class="u4-alert-icon">✅</span>
+    <div><strong>Técnica de Frenada que el Instructor debe Enseñar</strong>
+    Frenada progresiva: aplicar el freno de forma suave y gradualmente aumentar la presión. En vehículos sin ABS, evitar bloquear las ruedas. En emergencias con ABS: pisar el freno a fondo y mantenerlo pisado mientras se dirige el vehículo.</div>
+  </div>
+
+  <div class="u4-footer-nav"><button class="u4-btn-nav" onclick="u4show(0)">← Anterior</button><button class="u4-btn-nav pri" onclick="u4show(2)">Siguiente: Sistema Eléctrico →</button></div>
+</div>
+
+<!-- ══════════ S3: ELÉCTRICO ══════════ -->
+<div class="u4-section" id="u4s2">
+  <div class="u4-sec-header">
+    <div class="u4-sec-icon" style="background:#FFFBEB;">⚡</div>
+    <div><h2>Sistema Eléctrico y Batería</h2><p>Energía que da vida al vehículo moderno</p></div>
+  </div>
+
+  <div class="u4-highlight">
+    <h3>⚡ Importancia para el Instructor</h3>
+    <p>El sistema eléctrico controla el arranque, iluminación, señalización, instrumentos y sistemas de seguridad. El instructor debe saber interpretar los testigos del tablero y conocer el procedimiento correcto de arranque con cables puente, una situación que puede ocurrir durante la práctica.</p>
+  </div>
+
+  <p class="u4-h3">🔋 La Batería</p>
+  <div class="u4-grid2">
+    <div class="u4-card">
+      <div class="u4-card-title">🔋 Función y Características</div>
+      <ul>
+        <li>Suministra energía para el arranque del motor y los sistemas eléctricos cuando el motor está apagado.</li>
+        <li>Voltaje estándar: <strong>12 voltios</strong> en vehículos de pasajeros.</li>
+        <li>Vida útil promedio: <strong>3 a 5 años</strong> en condiciones normales.</li>
+        <li>El alternador la recarga mientras el motor está en marcha.</li>
+      </ul>
+    </div>
+    <div class="u4-card">
+      <div class="u4-card-title">⚠️ Señales de Batería Débil</div>
+      <ul>
+        <li>Motor arranca lentamente o no arranca.</li>
+        <li>Luces tenues al encender el vehículo.</li>
+        <li>Testigo de batería encendido en el tablero.</li>
+        <li>Cierre centralizado lento o que no responde.</li>
+        <li>Necesidad frecuente de arrancar con cables.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="u4-acc-item">
+    <div class="u4-acc-header" onclick="u4acc(this)"><span>🔌 Arranque con Cables Puente — Procedimiento Correcto</span><span class="u4-acc-arrow">▼</span></div>
+    <div class="u4-acc-body">
+      <p style="margin-bottom:10px;"><strong>Orden de conexión (muy importante — al revés puede dañar componentes):</strong></p>
+      <ul>
+        <li>1️⃣ Cable <strong>ROJO (+)</strong> al polo positivo de la batería descargada.</li>
+        <li>2️⃣ Cable <strong>ROJO (+)</strong> al polo positivo de la batería buena.</li>
+        <li>3️⃣ Cable <strong>NEGRO (–)</strong> al polo negativo de la batería buena.</li>
+        <li>4️⃣ Cable <strong>NEGRO (–)</strong> a una masa metálica del vehículo con batería descargada (no al polo negativo directamente, para evitar chispas cerca de la batería).</li>
+        <li>5️⃣ Arrancar el vehículo de apoyo, esperar 2 minutos, luego arrancar el vehículo con batería descargada.</li>
+        <li>6️⃣ Desconectar en orden inverso.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="u4-h3">🚗 Testigos del Tablero — Guía para Instructores</p>
+  <div class="u4-table-wrap"><table>
+    <thead><tr><th>Testigo</th><th>Color</th><th>Significado</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr><td>🔋 Batería</td><td><span class="u4-pill red">Rojo</span></td><td>Fallo en el sistema de carga (alternador o batería)</td><td>Ir al taller urgente</td></tr>
+      <tr><td>🛢️ Aceite</td><td><span class="u4-pill red">Rojo</span></td><td>Presión de aceite baja — riesgo de daño grave</td><td>Detener el motor de inmediato</td></tr>
+      <tr><td>🌡️ Temperatura</td><td><span class="u4-pill red">Rojo</span></td><td>Motor sobrecalentado</td><td>Detener y apagar el motor</td></tr>
+      <tr><td>⛽ Combustible</td><td><span class="u4-pill yellow">Amarillo</span></td><td>Combustible bajo (reserva ~50 km)</td><td>Recargar combustible</td></tr>
+      <tr><td>🔧 Check Engine</td><td><span class="u4-pill yellow">Amarillo</span></td><td>Fallo electrónico detectado por la ECU</td><td>Diagnóstico con escáner OBD</td></tr>
+      <tr><td>🛑 Frenos ABS</td><td><span class="u4-pill yellow">Amarillo</span></td><td>ABS desactivado (frenos normales funcionan)</td><td>Revisar en taller</td></tr>
+      <tr><td>🔒 Airbag</td><td><span class="u4-pill yellow">Amarillo</span></td><td>Fallo en el sistema de airbag</td><td>Revisar en taller urgente</td></tr>
+      <tr><td>🔓 Puertas</td><td><span class="u4-pill blue">Azul/Rojo</span></td><td>Puerta o maletero abierto</td><td>Verificar cierre de puertas</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="u4-acc-item">
+    <div class="u4-acc-header" onclick="u4acc(this)"><span>💡 Sistema de Iluminación — Obligaciones Legales</span><span class="u4-acc-arrow">▼</span></div>
+    <div class="u4-acc-body"><ul>
+      <li><strong>Luces bajas:</strong> Obligatorias en lluvia, neblina, túneles y carreteras interurbanas en Ecuador (Art. 143 Reglamento LOTTTSV).</li>
+      <li><strong>Luces altas:</strong> Solo en vías sin iluminación pública y sin vehículos en sentido contrario. Bajar al cruzarse.</li>
+      <li><strong>Luces de emergencia (cuatro direccionales):</strong> En averías, accidentes o situaciones de emergencia en vía.</li>
+      <li><strong>Luces de estacionamiento:</strong> Al detener el vehículo en la vía pública de noche.</li>
+      <li><strong>Circular sin luces:</strong> Infracción de tránsito con multa y reducción de puntos.</li>
+    </ul></div>
+  </div>
+
+  <div class="u4-footer-nav"><button class="u4-btn-nav" onclick="u4show(1)">← Anterior</button><button class="u4-btn-nav pri" onclick="u4show(3)">Siguiente: Neumáticos →</button></div>
+</div>
+
+<!-- ══════════ S4: NEUMÁTICOS ══════════ -->
+<div class="u4-section" id="u4s3">
+  <div class="u4-sec-header">
+    <div class="u4-sec-icon" style="background:#FFF3E6;">🔘</div>
+    <div><h2>Neumáticos y Suspensión</h2><p>El único contacto del vehículo con la carretera</p></div>
+  </div>
+
+  <div class="u4-alert orange">
+    <span class="u4-alert-icon">⚠️</span>
+    <div><strong>Dato Crítico de Seguridad</strong>
+    Los neumáticos son el único punto de contacto del vehículo con la carretera. Su estado influye directamente en la frenada, el agarre en curvas y la estabilidad. Circular con neumáticos en mal estado es un delito tipificado en el COIP con hasta 30 días de privación de libertad para transporte público.</div>
+  </div>
+
+  <p class="u4-h3">📐 Lectura de la Medida del Neumático</p>
+  <div class="u4-card">
+    <div class="u4-card-title">🔢 Ejemplo: 205/55 R16 91V</div>
+    <div class="u4-table-wrap" style="margin-top:12px;"><table>
+      <thead><tr><th>Código</th><th>Significado</th><th>En el ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>205</strong></td><td>Ancho del neumático en milímetros</td><td>205 mm de ancho</td></tr>
+        <tr><td><strong>55</strong></td><td>Perfil: % del ancho que es la altura del flanco</td><td>55% de 205 = ~113 mm de flanco</td></tr>
+        <tr><td><strong>R</strong></td><td>Construcción radial (estándar en vehículos modernos)</td><td>Radial</td></tr>
+        <tr><td><strong>16</strong></td><td>Diámetro del aro en pulgadas</td><td>Aro de 16"</td></tr>
+        <tr><td><strong>91</strong></td><td>Índice de carga (kg que soporta)</td><td>615 kg por neumático</td></tr>
+        <tr><td><strong>V</strong></td><td>Índice de velocidad máxima</td><td>V = hasta 240 km/h</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <p class="u4-h3">💨 Presión de Inflado</p>
+  <div class="u4-grid2">
+    <div class="u4-card">
+      <div class="u4-card-title">✅ Presión Correcta</div>
+      <ul>
+        <li>La presión recomendada está en la puerta del conductor o en el manual.</li>
+        <li>Rango típico para vehículos de pasajeros: <strong>30–36 PSI (2,1–2,5 bar)</strong>.</li>
+        <li>Verificar siempre con el neumático en frío (no después de conducir).</li>
+        <li>Incluir el neumático de repuesto en la verificación.</li>
+      </ul>
+    </div>
+    <div class="u4-card">
+      <div class="u4-card-title">❌ Consecuencias de Presión Incorrecta</div>
+      <ul>
+        <li><strong>Baja presión:</strong> Desgaste en los bordes, mayor consumo de combustible, riesgo de reventón a alta velocidad.</li>
+        <li><strong>Alta presión:</strong> Desgaste en el centro, reducción del área de contacto, mayor riesgo de pinchazos.</li>
+        <li>Diferencia de presión entre ejes: causa desvío de la dirección.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="u4-acc-item">
+    <div class="u4-acc-header" onclick="u4acc(this)"><span>📏 Profundidad del Dibujo — Límites Legales Ecuador</span><span class="u4-acc-arrow">▼</span></div>
+    <div class="u4-acc-body"><ul>
+      <li><strong>Mínimo legal en Ecuador:</strong> 1,6 mm de profundidad en el dibujo.</li>
+      <li><strong>Recomendado para seguridad:</strong> Cambiar cuando llegue a 3 mm, especialmente en zonas lluviosas.</li>
+      <li><strong>Indicadores de desgaste (TWI):</strong> Pequeñas protuberancias en las ranuras. Cuando el neumático queda al nivel del TWI, debe cambiarse.</li>
+      <li><strong>Prueba casera:</strong> Introducir una moneda de 50 centavos. Si se ve toda la moneda, el neumático está al límite.</li>
+      <li><strong>Neumáticos en mal estado:</strong> Son causa directa de accidentes en carretera mojada por aquaplaning.</li>
+    </ul></div>
+  </div>
+
+  <p class="u4-h3">🔧 Sistema de Suspensión</p>
+  <div class="u4-grid2">
+    <div class="u4-card">
+      <div class="u4-card-title">🌀 Amortiguadores</div>
+      <p>Controlan el rebote del vehículo. Si están gastados, el vehículo "rebota" en los baches, reduce el agarre y aumenta la distancia de frenado. Vida útil promedio: <strong>60.000–80.000 km</strong>. Señal de falla: el vehículo oscila más de una vez al pasar un bache.</p>
+    </div>
+    <div class="u4-card">
+      <div class="u4-card-title">🔩 Rótulas y Terminales de Dirección</div>
+      <p>Unen la suspensión con el sistema de dirección. Si fallan, la dirección se vuelve imprecisa o el vehículo vibra. Señales: ruidos al girar, desvío al frenar, vibración en el volante. Son de inspección obligatoria en la RTV.</p>
+    </div>
+  </div>
+
+  <div class="u4-footer-nav"><button class="u4-btn-nav" onclick="u4show(2)">← Anterior</button><button class="u4-btn-nav pri" onclick="u4show(4)">Siguiente: Fluidos →</button></div>
+</div>
+
+<!-- ══════════ S5: FLUIDOS ══════════ -->
+<div class="u4-section" id="u4s4">
+  <div class="u4-sec-header">
+    <div class="u4-sec-icon" style="background:#EBF2FF;">🛢️</div>
+    <div><h2>Fluidos del Vehículo</h2><p>Verificación diaria — responsabilidad del conductor e instructor</p></div>
+  </div>
+
+  <div class="u4-highlight">
+    <h3>🛢️ Regla de Oro</h3>
+    <p>Un instructor debe verificar los niveles de fluidos antes de cada sesión de práctica. Los fluidos son la "sangre" del vehículo: su falta puede causar daños irreversibles en pocos minutos o situaciones de riesgo para los ocupantes.</p>
+  </div>
+
+  <div class="u4-fluidos-grid">
+    <div class="u4-fluido-card">
+      <div class="u4-fluido-color" style="background:#FFF3CD;">🛢️</div>
+      <h4>Aceite de Motor</h4>
+      <p>Lubrica, enfría y limpia el motor. Color: amarillo-dorado cuando nuevo, oscuro cuando usado. Nivel: entre MIN y MAX con motor frío.</p>
+    </div>
+    <div class="u4-fluido-card">
+      <div class="u4-fluido-color" style="background:#E6F3FF;">💧</div>
+      <h4>Refrigerante</h4>
+      <p>Mezcla agua y anticongelante. Color: verde, naranja o azul según marca. Verificar en el depósito de expansión, nunca abrir el radiador en caliente.</p>
+    </div>
+    <div class="u4-fluido-card">
+      <div class="u4-fluido-color" style="background:#FFEBEB;">🔴</div>
+      <h4>Líquido de Frenos</h4>
+      <p>Color amarillo claro (DOT 4). Nivel en el depósito transparente junto al motor. Nivel bajo indica pastillas desgastadas o fuga.</p>
+    </div>
+    <div class="u4-fluido-card">
+      <div class="u4-fluido-color" style="background:#F0FFF0;">🟢</div>
+      <h4>Líquido de Dirección</h4>
+      <p>Solo en vehículos con dirección hidro-asistida. Color rojizo. Nivel bajo produce ruido al girar el volante. Muchos vehículos modernos usan dirección eléctrica (sin fluido).</p>
+    </div>
+    <div class="u4-fluido-card">
+      <div class="u4-fluido-color" style="background:#F5F5FF;">🔵</div>
+      <h4>Agua del Limpiaparabrisas</h4>
+      <p>Depósito azul translúcido. Usar agua con limpiaparabrisas concentrado. Fundamental para visibilidad en lluvia y polvo.</p>
+    </div>
+    <div class="u4-fluido-card">
+      <div class="u4-fluido-color" style="background:#FFF8E6;">🟡</div>
+      <h4>Aceite de Caja de Cambios</h4>
+      <p>En cajas manuales y automáticas. Cambio cada 60.000–100.000 km. Nivel bajo produce cambios duros o ruidos al cambiar de marcha.</p>
+    </div>
+  </div>
+
+  <p class="u4-h3">📋 Rutina de Verificación Pre-Práctica (5 minutos)</p>
+  <div class="u4-table-wrap"><table>
+    <thead><tr><th>#</th><th>Verificación</th><th>Método</th><th>Frecuencia</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Nivel de aceite de motor</td><td>Varilla de nivel — entre MIN y MAX</td><td>Antes de cada práctica</td></tr>
+      <tr><td>2</td><td>Nivel de refrigerante</td><td>Depósito de expansión — entre MIN y MAX</td><td>Antes de cada práctica</td></tr>
+      <tr><td>3</td><td>Presión de neumáticos</td><td>Manómetro — según especificación del vehículo</td><td>Cada semana</td></tr>
+      <tr><td>4</td><td>Nivel de líquido de frenos</td><td>Depósito translúcido — entre MIN y MAX</td><td>Cada semana</td></tr>
+      <tr><td>5</td><td>Luces (todas)</td><td>Inspección visual con ayuda del alumno</td><td>Antes de cada práctica</td></tr>
+      <tr><td>6</td><td>Limpiaparabrisas y agua</td><td>Activar y verificar nivel del depósito</td><td>Cada semana</td></tr>
+      <tr><td>7</td><td>Freno de mano</td><td>Aplicar y verificar que el vehículo no rueda</td><td>Antes de cada práctica</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="u4-footer-nav"><button class="u4-btn-nav" onclick="u4show(3)">← Anterior</button><button class="u4-btn-nav pri" onclick="u4show(5)">Siguiente: Mantenimiento →</button></div>
+</div>
+
+<!-- ══════════ S6: MANTENIMIENTO ══════════ -->
+<div class="u4-section" id="u4s5">
+  <div class="u4-sec-header">
+    <div class="u4-sec-icon" style="background:#EDFAF3;">🔧</div>
+    <div><h2>Mantenimiento Preventivo</h2><p>Calendario de mantenimiento para vehículos de instrucción</p></div>
+  </div>
+
+  <div class="u4-alert green">
+    <span class="u4-alert-icon">✅</span>
+    <div><strong>Mantenimiento Preventivo vs. Correctivo</strong>
+    El mantenimiento <strong>preventivo</strong> se realiza en intervalos programados para evitar fallas. El <strong>correctivo</strong> se hace cuando algo ya falló. Los vehículos de instrucción deben tener un mantenimiento preventivo riguroso por la alta exigencia a la que son sometidos y la responsabilidad sobre los alumnos.</div>
+  </div>
+
+  <p class="u4-h3">📅 Calendario de Mantenimiento por Kilometraje</p>
+  <div class="u4-mant-grid">
+    <div class="u4-mant-card">
+      <div class="u4-km">Cada 5.000 km</div>
+      <h4>🛢️ Cambio de Aceite y Filtro</h4>
+      <p>El mantenimiento más frecuente e importante. Usar aceite de la viscosidad recomendada por el fabricante (ej: 5W-30, 10W-40). Cambiar siempre el filtro de aceite junto con el aceite.</p>
+    </div>
+    <div class="u4-mant-card">
+      <div class="u4-km">Cada 10.000 km</div>
+      <h4>🌬️ Filtro de Aire</h4>
+      <p>Retiene el polvo antes de entrar al motor. Un filtro sucio reduce potencia y aumenta el consumo. En zonas polvorientas, cambiar con mayor frecuencia.</p>
+    </div>
+    <div class="u4-mant-card">
+      <div class="u4-km">Cada 15.000–20.000 km</div>
+      <h4>🔌 Bujías</h4>
+      <p>Bujías gastadas causan arranques difíciles, motor irregular y mayor consumo. Las bujías de iridio duran hasta 100.000 km. Verificar con el manual del vehículo.</p>
+    </div>
+    <div class="u4-mant-card">
+      <div class="u4-km">Cada 30.000 km</div>
+      <h4>⛽ Filtro de Combustible</h4>
+      <p>Retiene impurezas del combustible. Si está tapado, el motor pierde potencia o falla al acelerar.</p>
+    </div>
+    <div class="u4-mant-card">
+      <div class="u4-km">Cada 40.000 km</div>
+      <h4>💧 Líquido de Frenos</h4>
+      <p>Absorbe humedad con el tiempo, reduciendo su punto de ebullición. Cambiar aunque el nivel sea correcto.</p>
+    </div>
+    <div class="u4-mant-card">
+      <div class="u4-km">Cada 40.000–60.000 km</div>
+      <h4>🔩 Pastillas de Freno</h4>
+      <p>Su duración depende del estilo de conducción. En vehículos de instrucción (muchas frenadas) el desgaste es mayor. Verificar espesor regularmente.</p>
+    </div>
+    <div class="u4-mant-card">
+      <div class="u4-km">Cada 60.000 km</div>
+      <h4>🔄 Correa de Distribución</h4>
+      <p>Sincroniza el motor. Si se rompe, puede destruir el motor completamente. Es el mantenimiento más crítico y costoso si se descuida.</p>
+    </div>
+    <div class="u4-mant-card">
+      <div class="u4-km">Cada 2 años</div>
+      <h4>❄️ Refrigerante</h4>
+      <p>Cambiar aunque el nivel sea correcto. El refrigerante viejo pierde sus propiedades anticorrosivas y anticongelantes.</p>
+    </div>
+  </div>
+
+  <div class="u4-acc-item">
+    <div class="u4-acc-header" onclick="u4acc(this)"><span>🔄 Rotación de Neumáticos</span><span class="u4-acc-arrow">▼</span></div>
+    <div class="u4-acc-body"><ul>
+      <li><strong>Frecuencia:</strong> Cada 10.000–15.000 km o cuando el desgaste sea desigual.</li>
+      <li><strong>Patrón delantero-trasero:</strong> Los neumáticos delanteros se desgastan más en vehículos de tracción delantera (la mayoría de autos en Ecuador).</li>
+      <li><strong>Alineación y balanceo:</strong> Realizar cada vez que se rotan los neumáticos o si el vehículo vibra o se desvía.</li>
+      <li><strong>Beneficio:</strong> Desgaste uniforme = mayor duración y menor costo.</li>
+    </ul></div>
+  </div>
+
+  <div class="u4-footer-nav"><button class="u4-btn-nav" onclick="u4show(4)">← Anterior</button><button class="u4-btn-nav pri" onclick="u4show(6)">Siguiente: Diagnóstico de Fallas →</button></div>
+</div>
+
+<!-- ══════════ S7: FALLAS ══════════ -->
+<div class="u4-section" id="u4s6">
+  <div class="u4-sec-header">
+    <div class="u4-sec-icon" style="background:#FFEBEB;">⚠️</div>
+    <div><h2>Diagnóstico de Fallas Comunes</h2><p>Guía práctica para el instructor en ruta</p></div>
+  </div>
+
+  <div class="u4-highlight">
+    <h3>🎯 Habilidad Clave del Instructor</h3>
+    <p>Saber identificar una falla mecánica durante la práctica permite al instructor actuar con calma, transmitir seguridad al alumno y tomar la decisión correcta: continuar, detenerse o llamar asistencia. El pánico ante una falla es más peligroso que la falla misma.</p>
+  </div>
+
+  <p class="u4-h3">🔊 Diagnóstico por Sonidos</p>
+  <div class="u4-table-wrap"><table>
+    <thead><tr><th>Sonido</th><th>Cuándo Ocurre</th><th>Posible Causa</th><th>Urgencia</th></tr></thead>
+    <tbody>
+      <tr><td>Chirrido metálico</td><td>Al frenar</td><td>Pastillas de freno al límite</td><td><span class="u4-pill red">Alta</span></td></tr>
+      <tr><td>Golpeteo en el motor</td><td>En marcha / al acelerar</td><td>Aceite bajo, bielas gastadas</td><td><span class="u4-pill red">Muy alta</span></td></tr>
+      <tr><td>Ruido al girar</td><td>Al maniobrar lentamente</td><td>Rótulas o terminal de dirección</td><td><span class="u4-pill orange">Media</span></td></tr>
+      <tr><td>Vibración al frenar</td><td>Al pisar el freno</td><td>Discos deformados</td><td><span class="u4-pill orange">Media</span></td></tr>
+      <tr><td>Vibración al acelerar</td><td>A partir de 60–80 km/h</td><td>Desbalanceo de neumáticos</td><td><span class="u4-pill yellow">Baja</span></td></tr>
+      <tr><td>Traqueteo al arrancar</td><td>Solo al inicio en frío</td><td>Catalizador o sistema de escape</td><td><span class="u4-pill yellow">Baja</span></td></tr>
+      <tr><td>Silbido constante</td><td>En marcha</td><td>Fuga en manguera de vacío o turbo</td><td><span class="u4-pill orange">Media</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="u4-h3">💨 Diagnóstico por el Color del Humo del Escape</p>
+  <div class="u4-grid3">
+    <div class="u4-card" style="border-top:4px solid #6B7A99;">
+      <div class="u4-card-title">🔵 Humo Azul/Gris</div>
+      <p><strong>Causa:</strong> El motor está quemando aceite. Anillos o sellos de válvulas desgastados. Consumo excesivo de aceite. Requiere revisión urgente del motor.</p>
+    </div>
+    <div class="u4-card" style="border-top:4px solid #fff;">
+      <div class="u4-card-title">⬜ Humo Blanco</div>
+      <p><strong>Causa:</strong> Refrigerante ingresando al motor (junta de culata). Puede causar daños graves. Si es solo al arrancar en frío y desaparece, es condensación normal.</p>
+    </div>
+    <div class="u4-card" style="border-top:4px solid #333;">
+      <div class="u4-card-title">⬛ Humo Negro</div>
+      <p><strong>Causa:</strong> Mezcla demasiado rica (exceso de combustible). Filtro de aire tapado, inyectores sucios. Aumenta consumo y contamina el catalizador.</p>
+    </div>
+  </div>
+
+  <div class="u4-acc-item">
+    <div class="u4-acc-header" onclick="u4acc(this)"><span>🔧 Procedimiento ante Falla en Ruta — Protocolo del Instructor</span><span class="u4-acc-arrow">▼</span></div>
+    <div class="u4-acc-body"><ul>
+      <li><strong>1. Mantener la calma:</strong> Hablar con voz tranquila al alumno. El instructor controla la situación.</li>
+      <li><strong>2. Encender luces de emergencia:</strong> Inmediatamente al detectar la falla.</li>
+      <li><strong>3. Reducir velocidad gradualmente:</strong> Usando el freno motor y luego el freno de pie.</li>
+      <li><strong>4. Buscar lugar seguro:</strong> Berma, estacionamiento, entrada de propiedad. Nunca detenerse en curva o subida.</li>
+      <li><strong>5. Colocar triángulos de seguridad:</strong> A 50 metros por detrás del vehículo.</li>
+      <li><strong>6. Evaluar la falla:</strong> Solo si es seguro hacerlo (motor apagado para inspeccionar).</li>
+      <li><strong>7. Llamar asistencia:</strong> ECU-911 o asistencia en carretera. No intentar reparaciones que excedan las capacidades.</li>
+    </ul></div>
+  </div>
+
+  <div class="u4-alert yellow">
+    <span class="u4-alert-icon">⚠️</span>
+    <div><strong>Kit de Emergencia Obligatorio en Vehículos de Instrucción</strong>
+    Botiquín de primeros auxilios, extintor vigente, triángulos reflectivos (2), chaleco reflectivo, cable de arranque, llanta de repuesto inflada, gato hidráulico y llave de ruedas, linterna, cinta adhesiva y agua.</div>
+  </div>
+
+  <div class="u4-footer-nav"><button class="u4-btn-nav" onclick="u4show(5)">← Anterior</button><button class="u4-btn-nav pri" onclick="u4show(7)">Ir a la Evaluación ✓</button></div>
+</div>
+
+<!-- ══════════ S8: EVALUACIÓN ══════════ -->
+<div class="u4-section" id="u4s7">
+  <div class="u4-sec-header">
+    <div class="u4-sec-icon" style="background:#FFFBEB;">📝</div>
+    <div><h2>Evaluación de la Unidad 4</h2><p>10 preguntas — Seleccione la respuesta correcta</p></div>
+  </div>
+
+  <div class="u4-quiz-q" id="u4q1">
+    <p>1. ¿Cuáles son las cuatro fases del motor de combustión interna en orden correcto?</p>
+    <div class="u4-opt" onclick="u4ans(this,'u4q1',false)"><span class="u4-opt-letter">A</span>Compresión, admisión, escape, explosión</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q1',true)"><span class="u4-opt-letter">B</span>Admisión, compresión, explosión, escape</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q1',false)"><span class="u4-opt-letter">C</span>Explosión, admisión, compresión, escape</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q1',false)"><span class="u4-opt-letter">D</span>Admisión, explosión, compresión, escape</div>
+    <div class="u4-fb" id="u4fb-u4q1"></div>
+  </div>
+
+  <div class="u4-quiz-q" id="u4q2">
+    <p>2. ¿Qué indica el humo de color AZUL en el tubo de escape?</p>
+    <div class="u4-opt" onclick="u4ans(this,'u4q2',false)"><span class="u4-opt-letter">A</span>El motor está quemando combustible en exceso</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q2',false)"><span class="u4-opt-letter">B</span>El refrigerante está ingresando al motor</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q2',true)"><span class="u4-opt-letter">C</span>El motor está quemando aceite</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q2',false)"><span class="u4-opt-letter">D</span>Es condensación normal al arrancar en frío</div>
+    <div class="u4-fb" id="u4fb-u4q2"></div>
+  </div>
+
+  <div class="u4-quiz-q" id="u4q3">
+    <p>3. Al conectar cables puente para arrancar un vehículo, ¿cuál es el primer cable que debe conectarse?</p>
+    <div class="u4-opt" onclick="u4ans(this,'u4q3',false)"><span class="u4-opt-letter">A</span>Cable negro (–) a la batería descargada</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q3',true)"><span class="u4-opt-letter">B</span>Cable rojo (+) a la batería descargada</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q3',false)"><span class="u4-opt-letter">C</span>Cable negro (–) a la batería buena</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q3',false)"><span class="u4-opt-letter">D</span>Cualquiera de los dos, el orden no importa</div>
+    <div class="u4-fb" id="u4fb-u4q3"></div>
+  </div>
+
+  <div class="u4-quiz-q" id="u4q4">
+    <p>4. ¿Cuál es la profundidad mínima legal del dibujo del neumático en Ecuador?</p>
+    <div class="u4-opt" onclick="u4ans(this,'u4q4',false)"><span class="u4-opt-letter">A</span>3 mm</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q4',false)"><span class="u4-opt-letter">B</span>2 mm</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q4',true)"><span class="u4-opt-letter">C</span>1,6 mm</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q4',false)"><span class="u4-opt-letter">D</span>5 mm</div>
+    <div class="u4-fb" id="u4fb-u4q4"></div>
+  </div>
+
+  <div class="u4-quiz-q" id="u4q5">
+    <p>5. ¿Qué componente del vehículo sincroniza el movimiento del motor y si se rompe puede destruirlo completamente?</p>
+    <div class="u4-opt" onclick="u4ans(this,'u4q5',false)"><span class="u4-opt-letter">A</span>Correa del alternador</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q5',true)"><span class="u4-opt-letter">B</span>Correa de distribución</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q5',false)"><span class="u4-opt-letter">C</span>Correa del aire acondicionado</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q5',false)"><span class="u4-opt-letter">D</span>Cadena del acelerador</div>
+    <div class="u4-fb" id="u4fb-u4q5"></div>
+  </div>
+
+  <div class="u4-quiz-q" id="u4q6">
+    <p>6. ¿Con qué frecuencia se recomienda cambiar el aceite de motor en un vehículo de instrucción?</p>
+    <div class="u4-opt" onclick="u4ans(this,'u4q6',false)"><span class="u4-opt-letter">A</span>Cada 10.000 km</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q6',true)"><span class="u4-opt-letter">B</span>Cada 5.000 km</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q6',false)"><span class="u4-opt-letter">C</span>Cada 20.000 km</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q6',false)"><span class="u4-opt-letter">D</span>Solo cuando el aceite se ponga negro</div>
+    <div class="u4-fb" id="u4fb-u4q6"></div>
+  </div>
+
+  <div class="u4-quiz-q" id="u4q7">
+    <p>7. ¿Qué hace el sistema ABS en una frenada de emergencia?</p>
+    <div class="u4-opt" onclick="u4ans(this,'u4q7',false)"><span class="u4-opt-letter">A</span>Frena más rápido bloqueando las ruedas</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q7',true)"><span class="u4-opt-letter">B</span>Evita que las ruedas se bloqueen permitiendo mantener el control de dirección</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q7',false)"><span class="u4-opt-letter">C</span>Aumenta la presión del líquido de frenos</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q7',false)"><span class="u4-opt-letter">D</span>Activa el freno de mano automáticamente</div>
+    <div class="u4-fb" id="u4fb-u4q7"></div>
+  </div>
+
+  <div class="u4-quiz-q" id="u4q8">
+    <p>8. Un instructor nota que el pedal de freno llega casi hasta el piso al pisarlo. ¿Qué debe hacer?</p>
+    <div class="u4-opt" onclick="u4ans(this,'u4q8',false)"><span class="u4-opt-letter">A</span>Continuar la práctica con precaución</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q8',false)"><span class="u4-opt-letter">B</span>Agregar más líquido de frenos y continuar</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q8',true)"><span class="u4-opt-letter">C</span>No realizar la práctica y llevar el vehículo al taller de inmediato</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q8',false)"><span class="u4-opt-letter">D</span>Solo usar el freno de mano durante la práctica</div>
+    <div class="u4-fb" id="u4fb-u4q8"></div>
+  </div>
+
+  <div class="u4-quiz-q" id="u4q9">
+    <p>9. ¿Qué indica la luz roja de aceite encendida mientras el motor está en marcha?</p>
+    <div class="u4-opt" onclick="u4ans(this,'u4q9',false)"><span class="u4-opt-letter">A</span>Es hora de cambiar el aceite próximamente</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q9',false)"><span class="u4-opt-letter">B</span>El aceite está demasiado caliente</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q9',true)"><span class="u4-opt-letter">C</span>Presión de aceite baja — riesgo de daño grave al motor, detener de inmediato</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q9',false)"><span class="u4-opt-letter">D</span>El nivel de aceite está por encima del máximo</div>
+    <div class="u4-fb" id="u4fb-u4q9"></div>
+  </div>
+
+  <div class="u4-quiz-q" id="u4q10">
+    <p>10. ¿Cuál es el rango de presión de inflado típico para neumáticos de vehículos de pasajeros?</p>
+    <div class="u4-opt" onclick="u4ans(this,'u4q10',false)"><span class="u4-opt-letter">A</span>15–20 PSI</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q10',false)"><span class="u4-opt-letter">B</span>20–25 PSI</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q10',true)"><span class="u4-opt-letter">C</span>30–36 PSI</div>
+    <div class="u4-opt" onclick="u4ans(this,'u4q10',false)"><span class="u4-opt-letter">D</span>40–50 PSI</div>
+    <div class="u4-fb" id="u4fb-u4q10"></div>
+  </div>
+
+  <button class="u4-quiz-btn" onclick="u4submit()">📊 Ver Resultados</button>
+
+  <div class="u4-score" id="u4score">
+    <div class="u4-score-num" id="u4scorenum">—</div>
+    <p id="u4scoremsg"></p>
+    <p style="margin-top:14px;font-size:11px;opacity:.7;">Puntaje mínimo de aprobación: 7/10</p>
+  </div>
+
+  <div class="u4-footer-nav">
+    <button class="u4-btn-nav" onclick="u4show(6)">← Anterior</button>
+    <button class="u4-btn-nav pri" onclick="u4show(0)">🔄 Reiniciar Unidad</button>
+  </div>
+</div>
+
+</div><!-- /u4-wrap -->
+
+<script>
+var u4cur=0,u4map={};
+function u4show(i){
+  var s=document.querySelectorAll('.u4-section');
+  var t=document.querySelectorAll('.u4-tab');
+  for(var j=0;j<s.length;j++){s[j].classList.remove('active');t[j].classList.remove('active');}
+  s[i].classList.add('active');t[i].classList.add('active');
+  u4cur=i;
+  var pct=Math.round(((i+1)/8)*100);
+  document.getElementById('u4pf').style.width=pct+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function u4acc(h){h.parentElement.classList.toggle('open');}
+function u4ans(el,qid,correct){
+  if(u4map[qid]!==undefined)return;
+  u4map[qid]=correct;
+  var opts=el.parentElement.querySelectorAll('.u4-opt');
+  for(var i=0;i<opts.length;i++){opts[i].style.pointerEvents='none';}
+  el.classList.add(correct?'ok':'no');
+  var fb=document.getElementById('u4fb-'+qid);
+  fb.classList.add('show');
+  fb.style.color=correct?'#1A5C3A':'#8C1A1A';
+  fb.textContent=correct?'✅ ¡Correcto!':'❌ Incorrecto. Revisa el contenido de esta sección.';
+}
+function u4submit(){
+  var score=0;
+  var vals=Object.values(u4map);
+  for(var i=0;i<vals.length;i++){if(vals[i])score++;}
+  var el=document.getElementById('u4score');
+  el.style.display='block';
+  document.getElementById('u4scorenum').textContent=score+'/10';
+  var msg='';
+  if(score>=9)msg='🏆 Excelente dominio de mecánica básica automotriz.';
+  else if(score>=7)msg='✅ Aprobado. Buen conocimiento de los sistemas del vehículo.';
+  else if(score>=5)msg='⚠️ En proceso. Se recomienda repasar las secciones con mayor dificultad.';
+  else msg='❌ No aprobado. Por favor revisa el contenido de la Unidad 4 e inténtalo de nuevo.';
+  document.getElementById('u4scoremsg').textContent=msg;
+}
+</script>
